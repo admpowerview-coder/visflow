@@ -1,0 +1,58 @@
+{
+  "name": "visflow",
+  "version": "0.1.0",
+  "description": "Visual IDE - traduz canvas de nós em código puro",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "concurrently \"npm run dev:renderer\" \"wait-on http://localhost:3000 && npm run dev:electron\"",
+    "dev:renderer": "cd renderer && npm run dev",
+    "dev:electron": "NODE_ENV=development electron .",
+    "build": "cd renderer && npm run build && electron-builder",
+    "build:mac": "cd renderer && npm run build && electron-builder --mac",
+    "build:win": "cd renderer && npm run build && electron-builder --win",
+    "build:linux": "cd renderer && npm run build && electron-builder --linux",
+    "release": "cd renderer && npm run build && electron-builder --publish always",
+    "install:all": "npm install && cd renderer && npm install"
+  },
+  "dependencies": {
+    "electron-updater": "^6.1.7"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0",
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.visflow.app",
+    "productName": "VisFlow",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/main/**/*",
+      "renderer/dist/**/*"
+    ],
+    "publish": {
+      "provider": "github",
+      "owner": "admpowerview-coder",
+      "repo": "visflow"
+    },
+    "mac": {
+      "category": "public.app-category.developer-tools",
+      "target": [{ "target": "dmg", "arch": ["x64", "arm64"] }]
+    },
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }]
+    },
+    "linux": {
+      "target": [{ "target": "AppImage", "arch": ["x64"] }]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "public/icon.ico",
+      "uninstallerIcon": "public/icon.ico"
+    }
+  }
+}

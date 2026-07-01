@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* Base */
+  --bg-0:       #0b0d14;
+  --bg-1:       #10131e;
+  --bg-2:       #161929;
+  --bg-3:       #1e2235;
+
+  /* Bordas */
+  --border:     #252a40;
+  --border-hi:  #323757;
+
+  /* Texto */
+  --text-1:     #e8ecf5;
+  --text-2:     #8b93b0;
+  --text-3:     #555e7a;
+
+  /* Acento primário — índigo elétrico */
+  --accent:     #6c7fff;
+  --accent-dim: #3d47a3;
+  --accent-glow:rgba(108,127,255,.18);
+
+  /* Tipos de nó */
+  --node-ui:      #4f9cf9;
+  --node-action:  #a78bfa;
+  --node-db:      #34d399;
+  --node-api:     #f59e0b;
+  --node-auth:    #f87171;
+  --node-logic:   #fb923c;
+
+  /* Misc */
+  --radius:     8px;
+  --radius-lg:  12px;
+  --font:       'Inter', sans-serif;
+  --mono:       'JetBrains Mono', monospace;
+}
+
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-0);
+  color: var(--text-1);
+  font-family: var(--font);
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ReactFlow overrides */
+.react-flow__background { background: var(--bg-0) !important; }
+.react-flow__edge-path  { stroke: var(--border-hi) !important; stroke-width: 2px; }
+.react-flow__edge.selected .react-flow__edge-path { stroke: var(--accent) !important; }
+.react-flow__handle {
+  width: 10px !important;
+  height: 10px !important;
+  background: var(--bg-3) !important;
+  border: 2px solid var(--border-hi) !important;
+  transition: border-color .15s, background .15s;
+}
+.react-flow__handle:hover {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+.react-flow__controls {
+  background: var(--bg-2) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: none !important;
+}
+.react-flow__controls-button {
+  background: transparent !important;
+  border: none !important;
+  color: var(--text-2) !important;
+  fill: var(--text-2) !important;
+}
+.react-flow__controls-button:hover { background: var(--bg-3) !important; }
+.react-flow__minimap {
+  background: var(--bg-2) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-hi); border-radius: 99px; }
